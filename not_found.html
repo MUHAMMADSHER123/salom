@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Generator Pro+</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #FF5722);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .header-controls {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4CAF50;
+            color: #4CAF50;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            border-bottom-color: #4CAF50;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .avatar-upload {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #4CAF50;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-item, .skill-item {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .project-header, .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: #4CAF50;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hobby-tag {
+            background: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hobby-tag .remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-option.active {
+            border-color: #333;
+            transform: scale(1.1);
+        }
+
+        .preview-panel {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .preview-content {
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 8px;
+            min-height: 400px;
+        }
+
+        .preview-portfolio {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .preview-header {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .preview-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+        }
+
+        .preview-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-section h3 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .preview-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .preview-toolbar {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-body {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header-controls {
+                position: static;
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <h1>Portfolio Generator Pro+</h1>
+    <p id="header-subtitle">Professional portfolio yarating va yuklab oling</p>
+
+    <div class="header-controls">
+        <button class="btn btn-secondary" onclick="toggleLanguage()">
+            🌐 <span id="lang-text">O'zbek</span>
+        </button>
+        <button class="btn btn-secondary" onclick="toggleDarkMode()">
+            🌙
+        </button>
+    </div>
+</header>
+
+<!-- Main Container -->
+<div class="container">
+    <!-- Form Panel -->
+    <div class="card">
+        <div class="card-content">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('basic')">👤 <span data-uz="Asosiy" data-en="Basic">Asosiy</span></button>
+                <button class="tab" onclick="showTab('projects')">💼 <span data-uz="Loyihalar" data-en="Projects">Loyihalar</span></button>
+                <button class="tab" onclick="showTab('skills')">💻 <span data-uz="Ko'nikmalar" data-en="Skills">Ko'nikmalar</span></button>
+                <button class="tab" onclick="showTab('extras')">➕ <span data-uz="Qo'shimcha" data-en="Extras">Qo'shimcha</span></button>
+            </div>
+
+            <!-- Basic Tab -->
+            <div id="basic-tab" class="tab-content active">
+                <!-- Avatar Upload -->
+                <div class="avatar-upload">
+                    <div class="avatar-preview" id="avatar-preview">
+                        <span>👤</span>
+                    </div>
+                    <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                    <button class="btn btn-outline" onclick="document.getElementById('avatar-input').click()">
+                        📷 <span data-uz="Rasm yuklash" data-en="Upload Image">Rasm yuklash</span>
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-uz="Ism" data-en="Name">Ism</label>
+                    <input type="text" class="form-input" id="name" placeholder="Falonchi Pistonchi">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-uz="Kasb" data-en="Job Title">Kasb</label>
+                    <input type="text" class="form-input" id="job" placeholder="Veb Dasturchi">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-uz="Qisqacha ma'lumot" data-en="Bio">Qisqacha ma'lumot</label>
+                    <textarea class="form-textarea" id="bio" placeholder="Men haqimda..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-uz="Telefon" data-en="Phone">Telefon</label>
+                    <input type="tel" class="form-input" id="phone" placeholder="+998901234567">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-uz="Manzil" data-en="Address">Manzil</label>
+                    <input type="text" class="form-input" id="address" placeholder="Toshkent shahri">
+                </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="projects-tab" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 data-uz="Loyihalar" data-en="Projects">Loyihalar</h3>
+                    <button class="btn btn-primary" onclick="addProject()">
+                        ➕ <span data-uz="Qo'shish" data-en="Add">Qo'shish</span>
+                    </button>
+                </div>
+                <div id="projects-container"></div>
+            </div>
+
+            <!-- Skills Tab -->
+            <div id="skills-tab" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 data-uz="Ko'nikmalar" data-en="Skills">Ko'nikmalar</h3>
+                    <button class="btn btn-primary" onclick="addSkill()">
+                        ➕ <span data-uz="Qo'shish" data-en="Add">Qo'shish</span>
+                    </button>
+                </div>
+                <div id="skills-container"></div>
+            </div>
+
+            <!-- Extras Tab -->
+            <div id="extras-tab" class="tab-content">
+                <!-- Hobbies -->
+                <div class="form-group">
+                    <label class="form-label" data-uz="Qiziqishlar" data-en="Hobbies">Qiziqishlar</label>
+                    <div class="hobby-tags" id="hobby-tags"></div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="text" class="form-input" id="new-hobby" placeholder="Yangi qiziqish">
+                        <button class="btn btn-primary" onclick="addHobby()">➕</button>
+                    </div>
+                </div>
+
+                <!-- Colors -->
+                <div class="form-group">
+                    <label class="form-label" data-uz="Asosiy rang" data-en="Primary Color">Asosiy rang</label>
+                    <div class="color-picker" id="primary-colors"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-uz="Aktsent rang" data-en="Accent Color">Aktsent rang</label>
+                    <div class="color-picker" id="accent-colors"></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-outline" onclick="saveData()">
+                    💾 <span data-uz="Saqlash" data-en="Save">Saqlash</span>
+                </button>
+                <button class="btn btn-outline" onclick="loadData()">
+                    📁 <span data-uz="Yuklash" data-en="Load">Yuklash</span>
+                </button>
+                <button class="btn btn-danger" onclick="resetData()">
+                    🗑️ <span data-uz="Tozalash" data-en="Clear">Tozalash</span>
+                </button>
+                <button class="btn btn-primary" onclick="showPreview()" style="margin-left: auto;">
+                    👁️ <span data-uz="Ko'rish" data-en="Preview">Ko'rish</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Panel -->
+    <div class="card preview-panel">
+        <div class="card-header">
+            <h3>👁️ <span data-uz="Jonli ko'rinish" data-en="Live Preview">Jonli ko'rinish</span></h3>
+        </div>
+        <div class="card-content">
+            <div class="preview-content">
+                <div class="preview-portfolio" id="live-preview">
+                    <!-- Live preview content will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Preview Modal -->
+<div id="preview-modal" class="preview-mode hidden">
+    <div class="preview-toolbar">
+        <h2 data-uz="Portfolio Ko'rinishi" data-en="Portfolio Preview">Portfolio Ko'rinishi</h2>
+        <div>
+            <button class="btn btn-secondary" onclick="hidePreview()">
+                ← <span data-uz="Orqaga" data-en="Back">Orqaga</span>
+            </button>
+            <button class="btn btn-primary" onclick="downloadHTML()">
+                📥 HTML
+            </button>
+        </div>
+    </div>
+    <div class="preview-body" id="full-preview">
+        <!-- Full preview content will be generated here -->
+    </div>
+</div>
+
+<script>
+    // Global variables
+    let currentLanguage = 'uz';
+    let isDarkMode = false;
+    let portfolioData = {
+        name: '',
+        job: '',
+        bio: '',
+        email: '',
+        phone: '',
+        address: '',
+        avatar: '',
+        projects: [
+            { title: 'Portfolio Generator', desc: 'HTML, CSS va JavaScript bilan yaratilgan portfolio generator', link: '', tech: 'HTML, CSS, JavaScript' }
+        ],
+        skills: [
+            { name: 'HTML', level: 90 },
+            { name: 'CSS', level: 85 }
+        ],
+        hobbies: ['Dasturlash', 'Kitob o\'qish'],
+        primaryColor: '#4CAF50',
+        accentColor: '#FF5722'
+    };
+
+    const colors = {
+        primary: ['#4CAF50', '#2196F3', '#9C27B0', '#FF9800', '#F44336', '#607D8B'],
+        accent: ['#FF5722', '#FF5252', '#7C4DFF', '#00E676', '#FFD600', '#FF4081']
+    };
+
+    // Initialize app
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeColorPickers();
+        renderProjects();
+        renderSkills();
+        renderHobbies();
+        updateLivePreview();
+
+        // Avatar upload handler
+        document.getElementById('avatar-input').addEventListener('change', handleAvatarUpload);
+
+        // Input event listeners
+        ['name', 'job', 'bio', 'email', 'phone', 'address'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                portfolioData[id] = this.value;
+                updateLivePreview();
+            });
+        });
+
+        // New hobby enter key
+        document.getElementById('new-hobby').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addHobby();
+            }
+        });
+    });
+
+    // Language functions
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === 'uz' ? 'en' : 'uz';
+        updateLanguage();
+    }
+
+    function updateLanguage() {
+        const elements = document.querySelectorAll('[data-uz][data-en]');
+        elements.forEach(el => {
+            el.textContent = el.getAttribute('data-' + currentLanguage);
+        });
+
+        document.getElementById('lang-text').textContent = currentLanguage === 'uz' ? 'O\'zbek' : 'English';
+        document.getElementById('header-subtitle').textContent =
+            currentLanguage === 'uz' ? 'Professional portfolio yarating va yuklab oling' : 'Create and download professional portfolio';
+
+        updateLivePreview();
+    }
+
+    // Tab functions
+    function showTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+
+        // Show selected tab
+        document.getElementById(tabName + '-tab').classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // Avatar functions
+    function handleAvatarUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                portfolioData.avatar = e.target.result;
+                document.getElementById('avatar-preview').innerHTML =
+                    `<img src="${e.target.result}" alt="Avatar">`;
+                updateLivePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Project functions
+    function renderProjects() {
+        const container = document.getElementById('projects-container');
+        container.innerHTML = '';
+
+        portfolioData.projects.forEach((project, index) => {
+            const projectDiv = document.createElement('div');
+            projectDiv.className = 'project-item';
+            projectDiv.innerHTML = `
+                    <div class="project-header">
+                        <input type="text" class="form-input" placeholder="Loyiha nomi" value="${project.title}"
+                               onchange="updateProject(${index}, 'title', this.value)">
+                        <button class="btn btn-danger" onclick="removeProject(${index})">🗑️</button>
+                    </div>
+                    <textarea class="form-textarea" placeholder="Loyiha haqida..."
+                              onchange="updateProject(${index}, 'desc', this.value)">${project.desc}</textarea>
+                    <input type="text" class="form-input" placeholder="Loyiha havolasi (ixtiyoriy)" value="${project.link}"
+                           onchange="updateProject(${index}, 'link', this.value)" style="margin-top: 0.5rem;">
+                    <input type="text" class="form-input" placeholder="Texnologiyalar" value="${project.tech}"
+                           onchange="updateProject(${index}, 'tech', this.value)" style="margin-top: 0.5rem;">
+                `;
+            container.appendChild(projectDiv);
+        });
+    }
+
+    function addProject() {
+        portfolioData.projects.push({ title: '', desc: '', link: '', tech: '' });
+        renderProjects();
+        updateLivePreview();
+    }
+
+    function removeProject(index) {
+        if (portfolioData.projects.length > 1) {
+            portfolioData.projects.splice(index, 1);
+            renderProjects();
+            updateLivePreview();
+        } else {
+            alert(currentLanguage === 'uz' ? 'Kamida bitta loyiha bo\'lishi kerak!' : 'At least one project is required!');
+        }
+    }
+
+    function updateProject(index, field, value) {
+        portfolioData.projects[index][field] = value;
+        updateLivePreview();
+    }
+
+    // Skill functions
+    function renderSkills() {
+        const container = document.getElementById('skills-container');
+        container.innerHTML = '';
+
+        portfolioData.skills.forEach((skill, index) => {
+            const skillDiv = document.createElement('div');
+            skillDiv.className = 'skill-item';
+            skillDiv.innerHTML = `
+                    <div class="skill-header">
+                        <input type="text" class="form-input" placeholder="Ko'nikma nomi" value="${skill.name}"
+                               onchange="updateSkill(${index}, 'name', this.value)">
+                        <button class="btn btn-danger" onclick="removeSkill(${index})">🗑️</button>
+                    </div>
+                    <label class="form-label">Darajasi: ${skill.level}%</label>
+                    <input type="range" min="0" max="100" value="${skill.level}"
+                           onchange="updateSkill(${index}, 'level', this.value)"
+                           oninput="this.previousElementSibling.textContent = 'Darajasi: ' + this.value + '%'">
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: ${skill.level}%">${skill.level}%</div>
+                    </div>
+                `;
+            container.appendChild(skillDiv);
+        });
+    }
+
+    function addSkill() {
+        portfolioData.skills.push({ name: '', level: 50 });
+        renderSkills();
+        updateLivePreview();
+    }
+
+    function removeSkill(index) {
+        if (portfolioData.skills.length > 1) {
+            portfolioData.skills.splice(index, 1);
+            renderSkills();
+            updateLivePreview();
+        } else {
+            alert(currentLanguage === 'uz' ? 'Kamida bitta ko\'nikma bo\'lishi kerak!' : 'At least one skill is required!');
+        }
+    }
+
+    function updateSkill(index, field, value) {
+        portfolioData.skills[index][field] = field === 'level' ? parseInt(value) : value;
+        updateLivePreview();
+    }
+
+    // Hobby functions
+    function renderHobbies() {
+        const container = document.getElementById('hobby-tags');
+        container.innerHTML = '';
+
+        portfolioData.hobbies.forEach((hobby, index) => {
+            const hobbyTag = document.createElement('div');
+            hobbyTag.className = 'hobby-tag';
+            hobbyTag.innerHTML = `
+                    ${hobby}
+                    <span class="remove" onclick="removeHobby(${index})">×</span>
+                `;
+            container.appendChild(hobbyTag);
+        });
+    }
+
+    function addHobby() {
+        const input = document.getElementById('new-hobby');
+        const hobby = input.value.trim();
+        if (hobby) {
+            portfolioData.hobbies.push(hobby);
+            input.value = '';
+            renderHobbies();
+            updateLivePreview();
+        }
+    }
+
+    function removeHobby(index) {
+        portfolioData.hobbies.splice(index, 1);
+        renderHobbies();
+        updateLivePreview();
+    }
+
+    // Color functions
+    function initializeColorPickers() {
+        const primaryContainer = document.getElementById('primary-colors');
+        const accentContainer = document.getElementById('accent-colors');
+
+        colors.primary.forEach(color => {
+            const colorDiv = document.createElement('div');
+            colorDiv.className = 'color-option';
+            colorDiv.style.backgroundColor = color;
+            if (color === portfolioData.primaryColor) colorDiv.classList.add('active');
+            colorDiv.onclick = () => setPrimaryColor(color);
+            primaryContainer.appendChild(colorDiv);
+        });
+
+        colors.accent.forEach(color => {
+            const colorDiv = document.createElement('div');
+            colorDiv.className = 'color-option';
+            colorDiv.style.backgroundColor = color;
+            if (color === portfolioData.accentColor) colorDiv.classList.add('active');
+            colorDiv.onclick = () => setAccentColor(color);
+            accentContainer.appendChild(colorDiv);
+        });
+    }
+
+    function setPrimaryColor(color) {
+        portfolioData.primaryColor = color;
+        document.querySelectorAll('#primary-colors .color-option').forEach(el => {
+            el.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        updateLivePreview();
+    }
+
+    function setAccentColor(color) {
+        portfolioData.accentColor = color;
+        document.querySelectorAll('#accent-colors .color-option').forEach(el => {
+            el.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        updateLivePreview();
+    }
+
+    // Preview functions
+    function updateLivePreview() {
+        const preview = document.getElementById('live-preview');
+        const t = (uz, en) => currentLanguage === 'uz' ? uz : en;
+
+        preview.innerHTML = `
+                <div class="preview-header" style="background: linear-gradient(135deg, ${portfolioData.primaryColor}, ${portfolioData.accentColor});">
+                    ${portfolioData.avatar ? `<div class="preview-avatar"><img src="${portfolioData.avatar}" alt="Avatar"></div>` : ''}
+                    <h2>${portfolioData.name || t('Sizning ismingiz', 'Your Name')}</h2>
+                    <p>${portfolioData.job || t('Sizning kasbingiz', 'Your Job Title')}</p>
+                </div>
+
+                <div class="preview-section">
+                    <h3 style="color: ${portfolioData.primaryColor};">${t('Men haqimda', 'About Me')}</h3>
+                    <p>${portfolioData.bio || t('Qisqacha ma\'lumot...', 'Brief information...')}</p>
+                </div>
+
+                ${portfolioData.skills.length > 0 ? `
+                <div class="preview-section">
+                    <h3 style="color: ${portfolioData.primaryColor};">${t('Ko\'nikmalar', 'Skills')}</h3>
+                    ${portfolioData.skills.slice(0, 3).map(skill => `
+                        <div style="margin-bottom: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>${skill.name}</span>
+                                <span>${skill.level}%</span>
+                            </div>
+                            <div style="width: 100%; height: 8px; background: #ddd; border-radius: 4px;">
+                                <div style="width: ${skill.level}%; height: 100%; background: ${portfolioData.primaryColor}; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                ` : ''}
+
+                ${portfolioData.projects.length > 0 ? `
+                <div class="preview-section">
+                    <h3 style="color: ${portfolioData.primaryColor};">${t('Loyihalar', 'Projects')}</h3>
+                    ${portfolioData.projects.slice(0, 2).map(project => `
+                        <div style="background: #f9f9f9; padding: 0.5rem; border-radius: 4px; margin-bottom: 0.5rem; border-left: 3px solid ${portfolioData.primaryColor};">
+                            <div style="font-weight: bold;">${project.title}</div>
+                            <div style="font-size: 0.8rem; color: #666;">${project.desc}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                ` : ''}
+            `;
+    }
+
+    function showPreview() {
+        if (!portfolioData.name) {
+            alert(currentLanguage === 'uz' ? 'Ism maydoni to\'ldirilishi shart!' : 'Name field is required!');
+            return;
+        }
+
+        document.getElementById('preview-modal').classList.remove('hidden');
+        document.getElementById('full-preview').innerHTML = generateFullHTML();
+    }
+
+    function hidePreview() {
+        document.getElementById('preview-modal').classList.add('hidden');
+    }
+
+    // Data functions
+    function saveData() {
+        // Get current form values
+        portfolioData.name = document.getElementById('name').value;
+        portfolioData.job = document.getElementById('job').value;
+        portfolioData.bio = document.getElementById('bio').value;
+        portfolioData.email = document.getElementById('email').value;
+        portfolioData.phone = document.getElementById('phone').value;
+        portfolioData.address = document.getElementById('address').value;
+
+        localStorage.setItem('portfolioData', JSON.stringify(portfolioData));
+        alert(currentLanguage === 'uz' ? 'Saqlandi!' : 'Saved!');
+    }
+
+    function loadData() {
+        const savedData = localStorage.getItem('portfolioData');
+        if (savedData) {
+            portfolioData = JSON.parse(savedData);
+
+            // Update form fields
+            document.getElementById('name').value = portfolioData.name || '';
+            document.getElementById('job').value = portfolioData.job || '';
+            document.getElementById('bio').value = portfolioData.bio || '';
+            document.getElementById('email').value = portfolioData.email || '';
+            document.getElementById('phone').value = portfolioData.phone || '';
+            document.getElementById('address').value = portfolioData.address || '';
+
+            // Update avatar
+            if (portfolioData.avatar) {
+                document.getElementById('avatar-preview').innerHTML =
+                    `<img src="${portfolioData.avatar}" alt="Avatar">`;
+            }
+
+            // Re-render components
+            renderProjects();
+            renderSkills();
+            renderHobbies();
+            initializeColorPickers();
+            updateLivePreview();
+
+            alert(currentLanguage === 'uz' ? 'Yuklandi!' : 'Loaded!');
+        } else {
+            alert(currentLanguage === 'uz' ? 'Saqlangan ma\'lumot topilmadi!' : 'No saved data found!');
+        }
+    }
+
+    function resetData() {
+        if (confirm(currentLanguage === 'uz' ? 'Haqiqatan ham barcha ma\'lumotlarni tozalamoqchimisiz?' : 'Are you sure you want to clear all data?')) {
+            portfolioData = {
+                name: '', job: '', bio: '', email: '', phone: '', address: '', avatar: '',
+                projects: [{ title: '', desc: '', link: '', tech: '' }],
+                skills: [{ name: '', level: 50 }],
+                hobbies: [],
+                primaryColor: '#4CAF50',
+                accentColor: '#FF5722'
+            };
+
+            // Clear form fields
+            ['name', 'job', 'bio', 'email', 'phone', 'address'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+
+            document.getElementById('avatar-preview').innerHTML = '<span>👤</span>';
+
+            renderProjects();
+            renderSkills();
+            renderHobbies();
+            initializeColorPickers();
+            updateLivePreview();
+
+            alert(currentLanguage === 'uz' ? 'Barcha ma\'lumotlar tozalandi!' : 'All data has been cleared!');
+        }
+    }
+
+    // HTML generation
+    function generateFullHTML() {
+        const t = (uz, en) => currentLanguage === 'uz' ? uz : en;
+
+        return `
+                <div style="font-family: 'Segoe UI', sans-serif; max-width: 800px; margin: 0 auto; background: white;">
+                    <header style="background: linear-gradient(135deg, ${portfolioData.primaryColor}, ${portfolioData.accentColor}); color: white; padding: 3rem 2rem; text-align: center; border-radius: 8px; margin-bottom: 2rem;">
+                        ${portfolioData.avatar ? `<div style="width: 150px; height: 150px; border-radius: 50%; border: 4px solid white; margin: 0 auto 1rem; overflow: hidden;"><img src="${portfolioData.avatar}" alt="${portfolioData.name}" style="width: 100%; height: 100%; object-fit: cover;"></div>` : ''}
+                        <h1 style="margin: 0; font-size: 2.5rem;">${portfolioData.name}</h1>
+                        <p style="font-size: 1.2rem; opacity: 0.9;">${portfolioData.job}</p>
+                    </header>
+
+                    <section style="background: white; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h2 style="color: ${portfolioData.primaryColor}; border-bottom: 2px solid ${portfolioData.primaryColor}; padding-bottom: 0.5rem;">${t('Men haqimda', 'About Me')}</h2>
+                        <p>${portfolioData.bio}</p>
+                        ${portfolioData.address ? `<p><strong>${t('Manzil', 'Address')}:</strong> ${portfolioData.address}</p>` : ''}
+                    </section>
+
+                    ${portfolioData.skills.length > 0 && portfolioData.skills[0].name ? `
+                    <section style="background: white; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h2 style="color: ${portfolioData.primaryColor}; border-bottom: 2px solid ${portfolioData.primaryColor}; padding-bottom: 0.5rem;">${t('Ko\'nikmalar', 'Skills')}</h2>
+                        ${portfolioData.skills.map(skill => `
+                            <div style="margin-bottom: 1rem;">
+                                <p><strong>${skill.name}</strong></p>
+                                <div style="width: 100%; background-color: #ddd; border-radius: 4px;">
+                                    <div style="width: ${skill.level}%; background-color: ${portfolioData.primaryColor}; text-align: right; padding: 0.2rem 0.5rem; color: white; border-radius: 4px;">${skill.level}%</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </section>
+                    ` : ''}
+
+                    ${portfolioData.projects.length > 0 && portfolioData.projects[0].title ? `
+                    <section style="background: white; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h2 style="color: ${portfolioData.primaryColor}; border-bottom: 2px solid ${portfolioData.primaryColor}; padding-bottom: 0.5rem;">${t('Loyihalar', 'Projects')}</h2>
+                        ${portfolioData.projects.map(project => `
+                            <div style="background: #f9f9f9; padding: 1.2rem; margin-bottom: 1rem; border-radius: 6px; border-left: 4px solid ${portfolioData.primaryColor};">
+                                <h3>${project.title}</h3>
+                                <p>${project.desc}</p>
+                                ${project.tech ? `<p><strong>${t('Texnologiyalar', 'Technologies')}:</strong> ${project.tech}</p>` : ''}
+                                ${project.link ? `<p><a href="${project.link}" target="_blank" style="color: ${portfolioData.primaryColor};">${t('Loyihani ko\'rish', 'View Project')}</a></p>` : ''}
+                            </div>
+                        `).join('')}
+                    </section>
+                    ` : ''}
+
+                    ${portfolioData.hobbies.length > 0 ? `
+                    <section style="background: white; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h2 style="color: ${portfolioData.primaryColor}; border-bottom: 2px solid ${portfolioData.primaryColor}; padding-bottom: 0.5rem;">${t('Qiziqishlar', 'Hobbies')}</h2>
+                        <div>
+                            ${portfolioData.hobbies.map(hobby => `<span style="display: inline-block; background: ${portfolioData.primaryColor}; color: white; padding: 0.5rem 1rem; border-radius: 20px; margin: 0.2rem; font-size: 0.9rem;">${hobby}</span>`).join('')}
+                        </div>
+                    </section>
+                    ` : ''}
+
+                    <section style="background: white; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h2 style="color: ${portfolioData.primaryColor}; border-bottom: 2px solid ${portfolioData.primaryColor}; padding-bottom: 0.5rem;">${t('Aloqa', 'Contact')}</h2>
+                        ${portfolioData.email ? `<p><strong>Email:</strong> <a href="mailto:${portfolioData.email}" style="color: ${portfolioData.primaryColor};">${portfolioData.email}</a></p>` : ''}
+                        ${portfolioData.phone ? `<p><strong>${t('Telefon', 'Phone')}:</strong> <a href="tel:${portfolioData.phone}" style="color: ${portfolioData.primaryColor};">${portfolioData.phone}</a></p>` : ''}
+                    </section>
+                </div>
+            `;
+    }
+
+    function downloadHTML() {
+        const t = (uz, en) => currentLanguage === 'uz' ? uz : en;
+
+        const fullHTML = `<!DOCTYPE html>
+<html lang="${currentLanguage}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${portfolioData.name} - Portfolio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, ${portfolioData.primaryColor}, ${portfolioData.accentColor});
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        h2 {
+            color: ${portfolioData.primaryColor};
+            border-bottom: 2px solid ${portfolioData.primaryColor};
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        .section {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .project {
+            background: #f9f9f9;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid ${portfolioData.primaryColor};
+        }
+        .skill-bar {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+        .skill-fill {
+            text-align: right;
+            padding: 0.2rem 0.5rem;
+            color: white;
+            border-radius: 4px;
+            background-color: ${portfolioData.primaryColor};
+        }
+        .hobby-tag {
+            display: inline-block;
+            background: ${portfolioData.primaryColor};
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.2rem;
+            font-size: 0.9rem;
+        }
+        a {
+            color: ${portfolioData.primaryColor};
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            header {
+                padding: 2rem 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        ${generateFullHTML()}
+    </div>
+</body>
+</html>`;
+
+        const blob = new Blob([fullHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${portfolioData.name || 'portfolio'}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        alert(currentLanguage === 'uz' ? 'HTML fayli yuklab olindi!' : 'HTML file downloaded!');
+    }
+
+    function toggleDarkMode() {
+        // Dark mode functionality can be implemented here
+        alert(currentLanguage === 'uz' ? 'Dark mode hozircha mavjud emas' : 'Dark mode not available yet');
+    }
+</script>
+</body>
+</html>
